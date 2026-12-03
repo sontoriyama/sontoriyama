@@ -18,7 +18,7 @@ I am the creator of **[Vozflow](https://vozflow.dev)**, a next-generation Chrome
 
 ---
 
-### 🏆 Open-Source Contributions (Big Tech & AI Ecosystems)
+### 🏆 Open-Source Contributions
 
 Upstream contributions across the AI agent tooling stack—from Rust shell hooks and Python SDKs to MCP CLIs and Go/TypeScript orchestrators:
 
