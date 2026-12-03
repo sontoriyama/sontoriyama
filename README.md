@@ -34,6 +34,10 @@ Active upstream contributor to major developer tools, AI agent orchestrators, an
   * **The Fix:** Fixed Antigravity session resume launch recipes so the resolved `--model` flag is cleanly replayed on conversation follow-ups, preventing empty-model runtime failures while composing cleanly with upstream launch changes.
   * 🔗 **[Merged PR #43217: `fix(antigravity): replay only resolved --model in resume launch recipe`](https://github.com/stablyai/orca/pull/43217)** *(Fixes #43154)*
 
+* **Gentleman Programming — [`Gentleman-Programming/gentle-ai`](https://github.com/Gentleman-Programming/gentle-ai)** *(Go & AI Agent Orchestration)*
+  * **The Fix:** Exposed the three managed ODD delegation subagents (`gentle-ai-explore`, `gentle-ai-verify`, `gentle-ai-worker`) in the OpenCode V2 subagent catalog while keeping review/Judgment Day roles hidden, preserving user model overrides and backward-compatible ownership/uninstall detection for legacy installs.
+  * 🔗 **[Merged PR #6133: `fix(opencode): expose managed ODD subagents in the V2 subagent catalog`](https://github.com/Gentleman-Programming/gentle-ai/pull/6133)** *(Closes #5703)*
+
 * **Alibaba Cloud — [`QwenLM/qwen-code`](https://github.com/QwenLM/qwen-code)** *(Model Context Protocol & Agent CLI)*
   * **The Contribution:** Authored integration logic, configuration specifications, and execution guides for the **Model Context Protocol (MCP)** in the Qwen-Agent CLI, bridging critical gaps in agent tool instructions.
   * 🔗 **[Merged PR #796: Model Context Protocol (MCP) Integration](https://github.com/QwenLM/qwen-code/pull/796)**
