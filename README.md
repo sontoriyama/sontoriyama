@@ -9,11 +9,11 @@ I build low-latency web runtimes, Chrome Manifest V3 architectures, and real-tim
 
 ### Flagship Product — [Vozflow](https://vozflow.dev)
 
-Creator and sole engineer behind **[Vozflow](https://vozflow.dev)**, a Chrome Manifest V3 extension and real-time cloud platform embedding streaming **ASR**, **Emotion TTS Streaming**, and **context-aware AI refinement** into browser workflows.
+Creator and sole engineer behind **[Vozflow](https://vozflow.dev)**, a Chrome Manifest V3 extension and vertically optimized cloud platform delivering real-time **ASR**, **Emotion TTS Streaming**, and **context-aware AI refinement** directly into browser workflows.
 
-* **Low-Latency Audio Pipeline:** Custom `AudioWorklet` processors, zero-copy `Transferable` `ArrayBuffer` messaging across worker boundaries, and dedicated OPFS workers to buffer audio off the V8 heap—keeping main-thread GC pauses minimal.
-* **Streaming Runtime:** **Bun** and **Elysia** backend deployed on **Fly.io** with sticky-session routing and bidirectional **WebSocket / NDJSON** audio and token streaming.
-* **Resilient MV3 & Billing Core:** Deterministic Offscreen document lifecycle management, serialized single-writer state coordination across MV3 contexts, closed Shadow DOM UI isolation, and transactional credit accounting backed by **PostgreSQL**, **Valkey/Redis**, **Clerk**, and **Stripe**.
+* **Low-Latency Browser Audio & MV3 Engine:** Custom `AudioWorklet` processors, zero-copy `Transferable` `ArrayBuffer` messaging, dedicated OPFS workers for off-heap audio buffering, a 24kHz PCM jitter-buffered `AudioStreamPlayer`, deterministic Offscreen teardown, and closed Shadow DOM UI isolation.
+* **Emotion TTS Streaming & Adaptive ASR:** Prosodic segmentation with adaptive prefetch (`K=2`) over NDJSON for **Emotion TTS Streaming**, paired with real-time ASR and automatic payload routing (`inlineData` < 4MB vs File API) backed by `O(1)` RAM multipart disk streaming.
+* **Lean 3-Node Private 6PN Cluster (Fly.io):** Vertically optimized **Bun** + **Elysia** backend running on a 3-machine private 6PN topology (`512MB` app, `512MB` PostgreSQL, `256MB` Valkey) with sticky-session routing (`x-fly-alloc-id`) and two-phase transactional credit escrow (**PostgreSQL**, **Valkey**, **Clerk**, **Stripe**).
 
 ---
 
