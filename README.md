@@ -12,8 +12,8 @@ I build low-latency web runtimes, Chrome Manifest V3 architectures, and real-tim
 Creator and sole engineer behind **[Vozflow](https://vozflow.dev)**, a Chrome Manifest V3 extension and vertically optimized cloud platform delivering real-time **ASR**, **Emotion TTS Streaming**, and **context-aware AI refinement** directly into browser workflows.
 
 * **Low-Latency Browser Audio & MV3 Engine:** Custom `AudioWorklet` processors, zero-copy `Transferable` `ArrayBuffer` messaging, dedicated OPFS workers for off-heap audio buffering, a 24kHz PCM jitter-buffered `AudioStreamPlayer`, deterministic Offscreen teardown, and closed Shadow DOM UI isolation.
-* **Emotion TTS Streaming & Adaptive ASR:** Prosodic segmentation with adaptive prefetch (`K=2`) over NDJSON for **Emotion TTS Streaming**, paired with real-time ASR and automatic payload routing (`inlineData` < 4MB vs File API) backed by `O(1)` RAM multipart disk streaming.
-* **Lean 3-Node Private 6PN Cluster (Fly.io):** Vertically optimized **Bun** + **Elysia** backend running on a 3-machine private 6PN topology (`512MB` app, `512MB` PostgreSQL, `256MB` Valkey) with sticky-session routing (`x-fly-alloc-id`) and two-phase transactional credit escrow (**PostgreSQL**, **Valkey**, **Clerk**, **Stripe**).
+* **Emotion TTS Streaming & Adaptive ASR:** Prosodic segmentation with adaptive prefetch over NDJSON for **Emotion TTS Streaming**, paired with real-time ASR and size-tiered payload routing (inline vs File API) backed by `O(1)` RAM multipart disk streaming and strict media validation.
+* **Spartan 3-Node Private 6PN Cluster (Fly.io):** Vertically optimized **Bun** + **Elysia** backend running in a sub-GB memory footprint across a 3-node private 6PN topology (app, PostgreSQL, Valkey) with sticky-session routing, distributed rate limiting, two-phase transactional credit escrow, and automated Stripe billing/dispute safeguards (**PostgreSQL**, **Valkey**, **Clerk**, **Stripe**).
 
 ---
 
