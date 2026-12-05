@@ -13,7 +13,7 @@ Creator and sole engineer behind **[Vozflow](https://vozflow.dev)**, a Chrome Ma
 
 * **Low-Latency Browser Audio & MV3 Engine:** Custom `AudioWorklet` processors, zero-copy `Transferable` `ArrayBuffer` messaging, dedicated OPFS workers for off-heap audio buffering, a 24kHz PCM jitter-buffered `AudioStreamPlayer`, deterministic Offscreen teardown, and closed Shadow DOM UI isolation.
 * **Emotion TTS Streaming & Adaptive ASR:** Prosodic segmentation with adaptive prefetch over NDJSON for **Emotion TTS Streaming**, paired with real-time ASR and size-tiered payload routing (inline vs File API) backed by `O(1)` RAM multipart disk streaming and strict media validation.
-* **Spartan 3-Node Private 6PN Cluster (Fly.io):** Vertically optimized **Bun** + **Elysia** backend running in a sub-GB memory footprint across a 3-node private 6PN topology (app, PostgreSQL, Valkey) with sticky-session routing, distributed rate limiting, two-phase transactional credit escrow, and automated Stripe billing/dispute safeguards (**PostgreSQL**, **Valkey**, **Clerk**, **Stripe**).
+* **Spartan 3-Node Private 6PN Cluster (Fly.io):** Vertically optimized **Bun** + **Elysia** backend running in a sub-GB memory footprint across a 3-node private 6PN topology (app, PostgreSQL, Valkey) with sticky-session routing, distributed rate limiting, two-phase transactional credit escrow, automated Stripe billing/dispute safeguards, EdDSA-ready JWT verification, and `ML-KEM-768 + X25519` post-quantum hybrid encrypted R2 backups (**PostgreSQL**, **Valkey**, **Clerk**, **Stripe**).
 
 ---
 
