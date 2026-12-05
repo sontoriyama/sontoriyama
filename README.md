@@ -9,7 +9,7 @@ I build low-latency web runtimes, Chrome Manifest V3 architectures, and real-tim
 
 ### Flagship Product — [Vozflow](https://vozflow.dev)
 
-Creator and sole engineer behind **[Vozflow](https://vozflow.dev)**, a Chrome Manifest V3 extension and real-time cloud platform embedding streaming **ASR**, **Neural TTS**, and **context-aware AI refinement** into browser workflows.
+Creator and sole engineer behind **[Vozflow](https://vozflow.dev)**, a Chrome Manifest V3 extension and real-time cloud platform embedding streaming **ASR**, **Emotion TTS Streaming**, and **context-aware AI refinement** into browser workflows.
 
 * **Low-Latency Audio Pipeline:** Custom `AudioWorklet` processors, zero-copy `Transferable` `ArrayBuffer` messaging across worker boundaries, and dedicated OPFS workers to buffer audio off the V8 heap—keeping main-thread GC pauses minimal.
 * **Streaming Runtime:** **Bun** and **Elysia** backend deployed on **Fly.io** with sticky-session routing and bidirectional **WebSocket / NDJSON** audio and token streaming.
@@ -33,7 +33,7 @@ Creator and sole engineer behind **[Vozflow](https://vozflow.dev)**, a Chrome Ma
 ### Core Technical Stack
 
 * **Primary Production Stack:** TypeScript (Strict ESM), Bun, Node.js, React 19, Chrome Extensions (Manifest V3, Service Workers, Offscreen API, Web Audio / `AudioWorklet`, OPFS), Elysia, WebSockets / NDJSON, PostgreSQL, Redis / Valkey.
-* **AI & Infra:** Gemini API, Whisper (ASR), Neural TTS Streaming, Model Context Protocol (MCP), Fly.io, Docker, Clerk, Stripe.
+* **AI & Infra:** Gemini API, Whisper (ASR), Emotion TTS Streaming, Model Context Protocol (MCP), Fly.io, Docker, Clerk, Stripe.
 * **Upstream Contribution Languages:** Python, Rust, Go.
 
 ---
