@@ -30,6 +30,12 @@ Creator and sole engineer behind **[Vozflow](https://vozflow.dev)**, a Chrome Ma
 
 ---
 
+### Open-Source AI Agent Tooling
+
+* **[`agent-maxicodemode`](https://github.com/sontoriyama/agent-maxicodemode)** *(Node.js ≥ 20, zero dependencies, MIT)* — Local **Code Mode** runner for any shell-capable AI coding agent (Claude Code, Command Code, Codex, Antigravity, Cursor, etc.). Batches homogeneous read-only CLI queries into a single tool call with bounded concurrency, flag-injection validation, head+tail stdout bounding, and lossless JSON disk spill — cutting 6–12 sequential round-trips down to 1 call (~1.7 KB summary).
+
+---
+
 ### Core Technical Stack
 
 * **Primary Production Stack:** TypeScript (Strict ESM), Bun, Node.js, React 19, Chrome Extensions (Manifest V3, Service Workers, Offscreen API, Web Audio / `AudioWorklet`, OPFS), Elysia, WebSockets / NDJSON, PostgreSQL, Redis / Valkey.
