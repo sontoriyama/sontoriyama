@@ -32,7 +32,7 @@ Creator and sole engineer behind **[Vozflow](https://vozflow.dev)**, a Chrome Ma
 
 ### Open-Source AI Agent Tooling
 
-* **[`agent-maxicodemode`](https://github.com/sontoriyama/agent-maxicodemode)** *(Node.js ≥ 20, zero dependencies, MIT)* — Local **Code Mode** runner for any shell-capable AI coding agent (Claude Code, Command Code, Codex, Antigravity, Cursor, etc.). Batches homogeneous read-only CLI queries into a single tool call with bounded concurrency, flag-injection validation, head+tail stdout bounding, and lossless JSON disk spill — cutting 6–12 sequential round-trips down to 1 call (~1.7 KB summary).
+* **[`agent-maxicodemode`](https://github.com/sontoriyama/agent-maxicodemode)** *(Node.js ≥ 20, `< 25 kB`, zero dependencies, MIT, CI 6/6 across Linux/macOS/Windows)* — Local **Code Mode** runner that collapses N chained **stdio MCP** (`.mcp.json` / `claude_desktop_config.json`) or CLI calls into **1 shell turn** for any coding agent (Claude Code, Cursor, Codex, Command Code, Antigravity, Aider). Includes a zero-dep stdio MCP bridge (lazy `Proxy` spawn, schema compaction, bidirectional JSON-RPC `ping`, `AbortSignal` → `notifications/cancelled`, POSIX/Windows process-tree cleanup), inline `-e` / `stdin` execution, `mapBounded` concurrency, `0600` disk spill + `spill.read()` follow-up filtering, declarative CLI manifests, 27 native tests, and a reproducible benchmark.
 
 ---
 
