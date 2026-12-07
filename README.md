@@ -1,19 +1,20 @@
 # Pol Figuerola (`@sontoriyama`)
 
 **Full-Stack & AI Systems Engineer** · Barcelona, Spain (EU / US Remote)  
-*Low-Latency Browser Runtimes · Real-Time Audio Streaming · AI Agent Tooling (MCP)*
+*Browser Runtimes · Real-Time Audio Streaming · AI Agent Tooling (MCP)*
 
-I build low-latency web runtimes, Chrome Manifest V3 architectures, and real-time multimodal AI systems, and contribute upstream across AI developer tooling in TypeScript, Python, Rust, and Go.
+Solo builder of [Vozflow](https://vozflow.dev) and upstream contributor across AI developer tooling in TypeScript, Python, Rust, and Go.
 
 ---
 
 ### Flagship Product — [Vozflow](https://vozflow.dev)
 
-Creator and sole engineer behind **[Vozflow](https://vozflow.dev)**, a Chrome Manifest V3 extension and vertically optimized cloud platform delivering real-time **ASR**, **Emotion TTS Streaming**, and **context-aware AI refinement** directly into browser workflows.
+Creator and sole engineer behind **[Vozflow](https://vozflow.dev)**, a Chrome Manifest V3 extension and vertically optimized cloud platform for real-time ASR, streaming TTS, and context-aware text refinement inside browser workflows.
 
-* **Low-Latency Browser Audio & MV3 Engine:** Custom `AudioWorklet` processors, zero-copy `Transferable` `ArrayBuffer` messaging, dedicated OPFS workers for off-heap audio buffering, a 24kHz PCM jitter-buffered `AudioStreamPlayer`, deterministic Offscreen teardown, and closed Shadow DOM UI isolation.
-* **Emotion TTS Streaming & Adaptive ASR:** Prosodic segmentation with adaptive prefetch over NDJSON for **Emotion TTS Streaming**, paired with real-time ASR and size-tiered payload routing (inline vs File API) backed by `O(1)` RAM multipart disk streaming and strict media validation.
-* **Spartan 3-Node Private 6PN Cluster (Fly.io):** Vertically optimized **Bun** + **Elysia** backend running in a sub-GB memory footprint across a 3-node private 6PN topology (app, PostgreSQL, Valkey) with sticky-session routing, distributed rate limiting, two-phase transactional credit escrow, automated Stripe billing/dispute safeguards, EdDSA-ready JWT verification, and `ML-KEM-768 + X25519` post-quantum hybrid encrypted R2 backups (**PostgreSQL**, **Valkey**, **Clerk**, **Stripe**).
+* **Browser Audio & MV3 Runtime:** Custom `AudioWorklet` capture, zero-copy `Transferable` `ArrayBuffer` messaging, OPFS off-heap workers, a 24 kHz PCM jitter-buffered `AudioStreamPlayer`, deterministic Offscreen teardown, and closed Shadow DOM UI isolation.
+* **Streaming AI Pipeline:** Prosodic text chunking with adaptive NDJSON prefetch for streaming TTS, paired with real-time ASR and size-tiered media routing (inline vs. File API) using `O(1)` RAM multipart disk streaming and strict media validation.
+* **Cloud Infra & Billing (Fly.io 6PN):** Bun + Elysia running in `< 1 GB` RAM across a 3-node private 6PN topology (app, PostgreSQL, Valkey) with sticky sessions, distributed rate limiting, two-phase transactional credit escrow, and automated Stripe dispute safeguards.
+* **Security & Backups:** Encrypted R2 backups (`ML-KEM-768 + X25519` hybrid post-quantum) covering PostgreSQL, Valkey, Clerk, and Stripe state.
 
 ---
 
@@ -21,10 +22,10 @@ Creator and sole engineer behind **[Vozflow](https://vozflow.dev)**, a Chrome Ma
 
 | Repository | Stack | Verified Impact | PR |
 | :--- | :--- | :--- | :--- |
-| **[`microsoft/intelligent-terminal`](https://github.com/microsoft/intelligent-terminal)** | Rust · Windows | Eliminated JSON quoting/escaping corruption in `wt-agent-hooks` (`PreToolUse`) across Windows `cmd`/PowerShell dispatch via quote-free serialization, plus regression tests. | [Merged `#1407`](https://github.com/microsoft/intelligent-terminal/pull/1407) *(Fixes `#1406`)* |
-| **[`pydantic/pydantic-ai`](https://github.com/pydantic/pydantic-ai)** | Python · AI SDK | Probed OpenAI Chat Completions behavior and authored pre-flight `ModelRequestRejectedError` guards (with matrix tests and cassettes) when combining tools + reasoning on GPT-5.4 / GPT-5.6 models. | [Merged `#14887`](https://github.com/pydantic/pydantic-ai/pull/14887) *(Authored via [`#14369`](https://github.com/pydantic/pydantic-ai/pull/14369), commit `38019f9`)* |
+| **[`microsoft/intelligent-terminal`](https://github.com/microsoft/intelligent-terminal)** | Rust · Windows | Eliminated JSON quoting/escaping corruption in `wt-agent-hooks` (`PreToolUse`) across Windows `cmd`/PowerShell dispatch via quote-free serialization and regression tests. | [Merged `#1407`](https://github.com/microsoft/intelligent-terminal/pull/1407) *(Fixes `#1406`)* |
+| **[`pydantic/pydantic-ai`](https://github.com/pydantic/pydantic-ai)** | Python · AI SDK | Probed OpenAI Chat Completions behavior and authored pre-flight `ModelRequestRejectedError` guards (with matrix tests and cassettes) for tools + reasoning on GPT-5.4 / GPT-5.6. | [Merged `#14887`](https://github.com/pydantic/pydantic-ai/pull/14887) *(via [`#14369`](https://github.com/pydantic/pydantic-ai/pull/14369))* |
 | **[`stablyai/orca`](https://github.com/stablyai/orca)** | TypeScript | Fixed Antigravity session-resume launch recipes to replay only the resolved `--model` flag on follow-ups, preventing empty-model runtime failures. | [Merged `#43217`](https://github.com/stablyai/orca/pull/43217) *(Fixes `#43154`)* |
-| **[`Gentleman-Programming/gentle-ai`](https://github.com/Gentleman-Programming/gentle-ai)** | Go | Exposed managed ODD delegation subagents in the OpenCode V2 subagent catalog while keeping review roles hidden and preserving user model overrides and legacy install detection. | [Merged `#6133`](https://github.com/Gentleman-Programming/gentle-ai/pull/6133) *(Closes `#5703`)* |
+| **[`Gentleman-Programming/gentle-ai`](https://github.com/Gentleman-Programming/gentle-ai)** | Go | Exposed managed delegation subagents in the OpenCode V2 catalog while keeping internal review roles hidden and preserving user model overrides and legacy install detection. | [Merged `#6133`](https://github.com/Gentleman-Programming/gentle-ai/pull/6133) *(Closes `#5703`)* |
 | **[`egdev6/quorb`](https://github.com/egdev6/quorb)** | Rust · Windows | Implemented a Windows 10 compatibility fallback using geometric clipping. | [Merged `#321`](https://github.com/egdev6/quorb/pull/321) |
 | **[`QwenLM/qwen-code`](https://github.com/QwenLM/qwen-code)** | Docs · MCP | Authored MCP Quick Start guides, configuration specifications, and runnable setup examples for the Qwen-Agent CLI. | [Merged `#796`](https://github.com/QwenLM/qwen-code/pull/796) |
 
@@ -32,14 +33,19 @@ Creator and sole engineer behind **[Vozflow](https://vozflow.dev)**, a Chrome Ma
 
 ### Open-Source AI Agent Tooling
 
-* **[`agent-maxicodemode`](https://github.com/sontoriyama/agent-maxicodemode)** *(Node.js ≥ 20, `< 25 kB`, zero dependencies, MIT, CI 6/6 across Linux/macOS/Windows)* — Local **Code Mode** runner that collapses N chained **stdio MCP** (`.mcp.json` / `claude_desktop_config.json`) or CLI calls into **1 shell turn** for any coding agent (Claude Code, Cursor, Codex, Command Code, Antigravity, Aider). Includes a zero-dep stdio MCP bridge (lazy `Proxy` spawn, schema compaction, bidirectional JSON-RPC `ping`, `AbortSignal` → `notifications/cancelled`, POSIX/Windows process-tree cleanup), inline `-e` / `stdin` execution, `mapBounded` concurrency, `0600` disk spill + `spill.read()` follow-up filtering, declarative CLI manifests, 27 native tests, and a reproducible benchmark.
+#### [`@sontoriyama/mcp-code-mode`](https://github.com/sontoriyama/mcp-code-mode) *([npm `v0.4.1`](https://www.npmjs.com/package/@sontoriyama/mcp-code-mode) · Node.js ≥ 20 · `~44 kB` packed · 0 deps · MIT)*
+Local Code Mode runner and dual-era stdio MCP server (`--serve-mcp`) that collapses `N` chained MCP or CLI calls into **1 turn** with bounded stdout and lossless disk spill.
+
+* **Measured benchmark (`node bench/benchmark.mjs`):** Cuts 10× ~4 KB MCP payloads from **10 turns / ~10,321 tok** to **1 turn / ~102 tok** (`~101×` less payload), and 6× concurrent 40 ms ops from **6 turns / ~325 ms** to **1 turn / ~177 ms**.
+* **Zero-dep stdio MCP bridge & server:** Lazy `Proxy` spawn from `.mcp.json` / `claude_desktop_config.json`, schema compaction, bidirectional JSON-RPC `ping`, `AbortSignal` cancellation, POSIX/Windows process-tree cleanup, and dual-era `--serve-mcp` (`2026-07-28` + legacy) with `--allow-tools` filtering.
+* **Execution & safety:** Inline `-e` / `stdin` execution, bounded concurrency (`mapBounded`), `0600` disk spill with `spill.read()` follow-up filtering, declarative CLI manifests, and CI green across Linux, macOS, and Windows.
 
 ---
 
 ### Core Technical Stack
 
-* **Primary Production Stack:** TypeScript (Strict ESM), Bun, Node.js, React 19, Chrome Extensions (Manifest V3, Service Workers, Offscreen API, Web Audio / `AudioWorklet`, OPFS), Elysia, WebSockets / NDJSON, PostgreSQL, Redis / Valkey.
-* **AI & Infra:** Gemini API, Whisper (ASR), Emotion TTS Streaming, Model Context Protocol (MCP), Fly.io, Docker, Clerk, Stripe.
+* **Primary Production Stack:** TypeScript, Bun, Node.js, React 19, Chrome Extensions (Manifest V3, Service Workers, Offscreen API, Web Audio / `AudioWorklet`, OPFS), Elysia, WebSockets / NDJSON, PostgreSQL, Redis / Valkey.
+* **AI & Infra:** Gemini API, Whisper (ASR), Model Context Protocol (MCP), Fly.io, Docker, Clerk, Stripe.
 * **Upstream Contribution Languages:** Python, Rust, Go.
 
 ---
