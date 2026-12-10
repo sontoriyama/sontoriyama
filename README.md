@@ -33,12 +33,12 @@ Creator and sole engineer behind **[Vozflow](https://vozflow.dev)**, a Chrome Ma
 
 ### Open-Source AI Agent Tooling
 
-#### [`@sontoriyama/mcp-code-mode`](https://github.com/sontoriyama/mcp-code-mode) *([npm `v0.8.0`](https://www.npmjs.com/package/@sontoriyama/mcp-code-mode) · Node.js ≥ 20 · `~57 kB` packed · 0 deps · OIDC provenance · MIT)*
-Local Code Mode bridge and dual-era stdio MCP server (`--serve-mcp`) that collapses upstream MCP tool catalogs into 3 static tools (`run_code`, `read_spill`, `list_tools`) and batches `N` MCP or CLI calls into **1 turn** with bounded stdout and lossless disk spill.
+#### [`@sontoriyama/mcp-code-mode`](https://github.com/sontoriyama/mcp-code-mode) *([npm `v0.10.8`](https://www.npmjs.com/package/@sontoriyama/mcp-code-mode) · Node.js ≥ 20 & Bun · `~107 kB` packed · 0 deps · OIDC provenance · MIT)*
+Local Code Mode bridge and dual-era stdio MCP server (`--serve-mcp`) that collapses upstream MCP tool catalogs into 3 static tools (`run_code`, `read_spill`, `list_tools`) and batches `N` MCP (stdio + Streamable HTTP/SSE) or CLI calls into **1 turn** with bounded stdout and lossless disk spill.
 
-* **Measured benchmark (`npm run bench`, zero network):** Collapses a 120-tool MCP catalog from **~6,816** to **~502 schema tokens** (`-93%`, 0 upstream spawns on `tools/list` with `--catalog-limit 0`; `-56%` on 20 tools), cuts 10× ~4 KB MCP payloads from **10 turns / ~10,321 tok** to **1 turn / ~102 tok** (`-99.0%`), and runs 6× concurrent 40 ms ops in **1 turn**.
-* **Zero-dep stdio MCP bridge & server:** Lazy `Proxy` spawn from `.mcp.json` / `claude_desktop_config.json`, configurable `--catalog-limit <n>` (including lazy mode `0` for prompt-cache invariance), bidirectional JSON-RPC `ping`, `AbortSignal` cancellation, POSIX/Windows process-tree cleanup, and dual-era `--serve-mcp` (`2026-07-28` + legacy) with `--allow-tools` filtering.
-* **Execution & safety:** Inline `-e` / `stdin` execution, bounded concurrency (`mapBounded`), `0600` disk spill with `spill.read()` / `read_spill` follow-up filtering, `--print-skill` onboarding, declarative CLI manifests, and CI green across Ubuntu, macOS, and Windows × Node 20/22/24.
+* **Measured benchmark (`npm run bench`, zero network):** Collapses a realistic 42-tool GitHub+Filesystem MCP catalog from **~5,618** to **~532 schema tokens** (`-91%` with `--catalog-limit 0`, 0 upstream spawns on `tools/list`; `-66%` at default `6000`-char budget; `-92%` on 120 tools), cuts 10× ~4 KB MCP payloads from **10 turns / ~10,321 tok** to **1 turn / ~123 tok** (`-98.8%`), and runs 6× concurrent 40 ms ops in **1 turn**.
+* **Zero-dep MCP bridge & server:** Supports both **stdio** and **Streamable HTTP/SSE** upstreams from `.mcp.json` / `claude_desktop_config.json`, lazy `Proxy` spawn, configurable `--catalog-limit <n>` (including lazy mode `0` for prompt-cache invariance), bidirectional JSON-RPC `ping`, `AbortSignal` + `notifications/cancelled`, POSIX/Windows process-tree cleanup, and dual-era `--serve-mcp` (`2026-07-28` + legacy) with `--allow-tools` filtering.
+* **Execution & onboarding:** Inline `-e`, `stdin` (`-`), `--body-file`, and ESM module execution with `mapBounded` concurrency, `0600` disk spill + `spill.read()` / `read_spill`, `--install-skill` / `--doctor` diagnostics, declarative CLI manifests, and CI green across Ubuntu, macOS, and Windows × Node 20/22/24 + Bun.
 
 ---
 
