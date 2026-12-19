@@ -3,7 +3,7 @@
 **Full-Stack & AI Systems Engineer** · Barcelona, Spain (EU / US Remote)  
 *Browser Runtimes · Real-Time Audio Streaming · AI Agent Tooling (MCP)*
 
-Solo builder of [Vozflow](https://vozflow.dev) and upstream contributor across AI developer tooling in TypeScript, Python, Rust, and Go.
+Solo builder of [Vozflow](https://vozflow.dev) and upstream contributor to Meta, Microsoft, and AI developer tooling in TypeScript, Python, Rust, and Go.
 
 ---
 
@@ -22,6 +22,7 @@ Creator and sole engineer behind **[Vozflow](https://vozflow.dev)**, a Chrome Ma
 
 | Repository | Stack | Verified Impact | PR |
 | :--- | :--- | :--- | :--- |
+| **[`meta/astryx`](https://github.com/meta/astryx)** | TypeScript · React | Synced external `contentEditable` DOM mutations arriving without `input` events in `ChatComposerInput` via an enabled-only `observeContent` subscription, `draftKey` deduplication for Chromium ordering, and regression tests. | [Merged `#15141`](https://github.com/meta/astryx/pull/15141) *(Fixes `#15129`)* |
 | **[`microsoft/intelligent-terminal`](https://github.com/microsoft/intelligent-terminal)** | Rust · Windows | Eliminated JSON quoting/escaping corruption in `wt-agent-hooks` (`PreToolUse`) across Windows `cmd`/PowerShell dispatch via quote-free serialization and regression tests. | [Merged `#1407`](https://github.com/microsoft/intelligent-terminal/pull/1407) *(Fixes `#1406`)* |
 | **[`pydantic/pydantic-ai`](https://github.com/pydantic/pydantic-ai)** | Python · AI SDK | Probed OpenAI Chat Completions behavior and authored pre-flight `ModelRequestRejectedError` guards (with matrix tests and cassettes) for tools + reasoning on GPT-5.4 / GPT-5.6. | [Merged `#14887`](https://github.com/pydantic/pydantic-ai/pull/14887) *(via [`#14369`](https://github.com/pydantic/pydantic-ai/pull/14369))* |
 | **[`stablyai/orca`](https://github.com/stablyai/orca)** | TypeScript | Fixed Antigravity session-resume launch recipes to replay only the resolved `--model` flag on follow-ups, preventing empty-model runtime failures. | [Merged `#43217`](https://github.com/stablyai/orca/pull/43217) *(Fixes `#43154`)* |
