@@ -1,9 +1,9 @@
 # Pol Figuerola (`@sontoriyama`)
 
-**Full-Stack & AI Systems Engineer** · Barcelona, Spain (EU / US Remote)  
+**Full-Stack & AI Systems Engineer** · Barcelona, Spain (100% Remote — EU / US / Spain)  
 *Browser Runtimes · Real-Time Audio Streaming · AI Agent Tooling (MCP)*
 
-Solo builder of [Vozflow](https://vozflow.dev) and upstream contributor to AWS Labs, Meta, Microsoft, and AI developer tooling across TypeScript, Python, Rust, and Go.
+Solo builder of [Vozflow](https://vozflow.dev) (closed-source Chrome MV3 / cloud product), author of [`@sontoriyama/mcp-code-mode`](https://github.com/sontoriyama/mcp-code-mode) (zero-dep OSS agent runtime), and upstream contributor to AWS Labs, Meta, Microsoft, and AI developer tooling across TypeScript, Python, Rust, and Go.
 
 ---
 
@@ -33,15 +33,18 @@ Creator and sole engineer behind **[Vozflow](https://vozflow.dev)**, a Chrome Ma
 
 ---
 
-### Open-Source AI Agent Tooling
+### Open-Source AI Agent Tooling — [`@sontoriyama/mcp-code-mode`](https://github.com/sontoriyama/mcp-code-mode) (`v2.33.1`)
 
-#### [`@sontoriyama/mcp-code-mode`](https://github.com/sontoriyama/mcp-code-mode) *([npm](https://www.npmjs.com/package/@sontoriyama/mcp-code-mode) · Node.js ≥ 20 & Bun · 0 core deps · OIDC provenance · MIT)*
-Not just an MCP proxy: a portable JS code-mode runtime and MCP/HTTP gateway (`--serve-mcp`, `--http`) that lets AI agents combine **MCP servers + local CLIs + searchable `spill.grep()` + cross-run caching + production host guardrails** in **1 turn**.
+Portable zero-dependency MCP/CLI code-mode runtime and context firewall ([npm](https://www.npmjs.com/package/@sontoriyama/mcp-code-mode) · `Node.js >= 20.10` & `Bun` · `0` core deps · OIDC provenance · MIT). Sits on the data plane so agents combine MCP servers, local CLIs, and searchable `0600` disk spills (`spill.grep()` + deterministic BM25 `spill.search()`) in 1 turn without duplicating the host agent loop.
 
-* **Mix MCP + CLIs & measured token savings (`npm run bench`):** Collapses upstream stdio/HTTP/SSE catalogs into 5 static tools (`--catalog-limit 0`, 0 upstream spawns until first use) — **-62%** real Gemini `count_tokens` on a 42-tool GitHub+FS catalog, **-67%** on 120 tools, **-81% / -90%** on a 200-tool typed catalog (`outputSchema` → TS), and **-93.4%** payload tokens across 10× ~4 KB calls (10 turns → 1) — while mixing `execTool`/`execJson`, built-in plugins (`gh`, `engram`), and declarative `--manifest` CLIs in the same script.
-* **Searchable disk spill & cross-run caching:** Oversized program outputs spill to `0600` files outside the repo with regex `spill.grep()` / `spill.read()` instead of blind truncation or re-runs; `readOnlyHint` `--cache` (~12× faster warm hits) and a shared `--serve-mcp --http --cache` gateway serve all local agents.
-* **Production guardrails by default:** Prose-safe secret redaction (`[redacted]` on real credentials like `Bearer <token>` without false-positiving `"Bearer token is required"`), default `destructiveHint` blocking, `--policy readonly`, `--deny-tools`/`--deny-servers`, pre-dispatch `QUOTA_*` limits, payload-free HMAC NDJSON `--audit-log`, and fail-closed QuickJS-ng WASM isolation (`--sandbox quickjs`).
-* **Zero-friction DX & CI:** Atomic `--setup` and `--doctor` across **20+ agent harnesses** (Cursor, Claude Code, Codex, Antigravity, Windsurf, Cline, Jan, LM Studio, Zed, opencode…) with SHA-256 skill-drift checks and automatic Windows `--direct-node`, compact `--help` / `--help-all`, embeddable `mcp-code-mode/lib`, optional standalone binary, and **15 CI jobs** (Ubuntu, macOS, Windows × Node 20/22/24 + Bun + dedicated QuickJS-WASM jobs).
+| Area | Verified Evidence (`v2.33.1`) | Link |
+| :--- | :--- | :--- |
+| **Supply chain** | `0` runtime deps, `0` install scripts, `Node.js >= 20.10` ESM / `Bun`, npm OIDC provenance (`npm run pack:check`) | [`package.json`](https://github.com/sontoriyama/mcp-code-mode/blob/main/package.json) |
+| **Isolation & policy** | Fail-closed `--sandbox quickjs` (QuickJS-ng WASM `-s FILESYSTEM=0`), `destructiveHint` deny-by-default, `--policy readonly`, anti-TOCTOU `--allow-exec`, default-on `[redacted]` scrubbing | [`docs/security-threat-model.md`](https://github.com/sontoriyama/mcp-code-mode/blob/main/docs/security-threat-model.md) |
+| **Context & spill** | Collapses upstream catalogs to 5 static tools (~1,951 est. tok with `--catalog-limit 0`), private `0600` spills outside the repo (`spill.grep()` / BM25 `spill.search()`), `readOnlyHint` `--cache` | [`src/spill-search.mjs`](https://github.com/sontoriyama/mcp-code-mode/blob/main/src/spill-search.mjs) |
+| **Audit & CI** | Offline HMAC-SHA256 NDJSON `--audit-log` (`0600`, no payloads, `verify-audit`), 71 `npm test` files + binary smoke, **14 CI jobs** (Linux/Windows/macOS/Bun/QuickJS) | [`.github/workflows/ci.yml`](https://github.com/sontoriyama/mcp-code-mode/blob/main/.github/workflows/ci.yml) |
+| **Published limits** | Direct MCP wins below ~15 real / ~35 synthetic tools (**+73%** overhead at 20 synthetic: 1,951 vs. 1,131 est. tok); `pi` probed negative for MCP bridge; `--sandbox none` is host Node (not a sandbox); `pass@1` task eval not yet measured | [`bench/results/README.md`](https://github.com/sontoriyama/mcp-code-mode/blob/main/bench/results/README.md) |
+| **Harness audit** | 9-component runtime audit vs. Anthropic (Mar 2026) & LangChain (Feb 2026), deliberate rejections (no host-loop duplication), and explicit component obsolescence criteria | [`docs/harness-audit.md`](https://github.com/sontoriyama/mcp-code-mode/blob/main/docs/harness-audit.md) |
 
 ---
 
@@ -55,7 +58,7 @@ Not just an MCP proxy: a portable JS code-mode runtime and MCP/HTTP gateway (`--
 
 ### Contact
 
-Open to **Full-Stack**, **AI Systems**, and **Browser/Runtime Engineering** roles (Remote EU/US or Barcelona).
+Open to **Full-Stack**, **AI Systems**, and **Browser/Runtime Engineering** roles (100% Remote — EU / US / Spain).
 
 * **Product:** [vozflow.dev](https://vozflow.dev)
 * **LinkedIn:** [linkedin.com/in/pol-figuerola](https://www.linkedin.com/in/pol-figuerola)
