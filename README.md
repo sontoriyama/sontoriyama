@@ -3,7 +3,7 @@
 **Full-Stack & AI Systems Engineer** · Barcelona, Spain (100% Remote — EU / US / Spain)  
 *Browser Runtimes · Real-Time Audio Streaming · AI Agent Tooling (MCP)*
 
-Solo builder of [Vozflow](https://vozflow.dev) (closed-source Chrome MV3 / cloud product), author of [`@sontoriyama/mcp-code-mode`](https://github.com/sontoriyama/mcp-code-mode) (zero-dep OSS agent runtime), and upstream contributor to AWS Labs, Meta, Microsoft, and AI developer tooling across TypeScript, Python, Rust, and Go.
+Solo builder of [Vozflow](https://vozflow.dev) (closed-source Chrome MV3 / cloud product), author of [`@sontoriyama/mcp-code-mode`](https://github.com/sontoriyama/mcp-code-mode) (zero-dep OSS agent runtime), and upstream contributor to Google, AWS Labs, Meta, Microsoft, and AI developer tooling across TypeScript, Python, Rust, and Go.
 
 ---
 
@@ -22,6 +22,7 @@ Creator and sole engineer behind **[Vozflow](https://vozflow.dev)**, a Chrome Ma
 
 | Repository | Stack | Verified Impact | PR |
 | :--- | :--- | :--- | :--- |
+| **[`google/agentmesh`](https://github.com/google/agentmesh)** | SPIFFE/SPIRE · Docker · OIDC | Built a self-contained Docker Compose example (`development/examples/spire-workload-identity/`), verification script (`run.sh`), and guide (`site/content/docs/guides/spire.md`) proving JWT-SVID node enrollment, shared-node token exchange, negative-path rejection, and short-lived TTL expiry/renewal via SPIRE's OIDC Discovery Provider (`+581 / -1`). | [Merged `#1161`](https://github.com/google/agentmesh/pull/1161) *(Addresses `#734`)* |
 | **[`awslabs/cli-agent-orchestrator`](https://github.com/awslabs/cli-agent-orchestrator)** | TypeScript · React | Built an accessible in-app folder browser (`FolderBrowserModal`) and Settings integration over `GET /fs/dirs` (`+744 / -7`) with `useGeneration` stale-response guards, `busyRef` submit locking, normalized duplicate checks, error recovery, and 32 Vitest tests (100% patch coverage). | [Merged `#1857`](https://github.com/awslabs/cli-agent-orchestrator/pull/1857) *(Closes `#282`)* |
 | **[`meta/astryx`](https://github.com/meta/astryx)** | TypeScript · React | Synced external `contentEditable` DOM mutations arriving without `input` events in `ChatComposerInput` via an enabled-only `observeContent` subscription, `draftKey` deduplication for Chromium ordering, and regression tests. | [Merged `#15141`](https://github.com/meta/astryx/pull/15141) *(Fixes `#15129`)* |
 | **[`microsoft/intelligent-terminal`](https://github.com/microsoft/intelligent-terminal)** | Rust · Windows | Eliminated JSON quoting/escaping corruption in `wt-agent-hooks` (`PreToolUse`) across Windows `cmd`/PowerShell dispatch via quote-free serialization and regression tests. | [Merged `#1407`](https://github.com/microsoft/intelligent-terminal/pull/1407) *(Fixes `#1406`)* |
